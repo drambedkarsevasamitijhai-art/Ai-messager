@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with mobile, username, password, and status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "mobile": { "type": "string", "maxLength": 32 },
+        "username": { "type": "string", "maxLength": 64 },
+        "password": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "avatar": { "type": "string", "maxLength": 1024 },
+        "status": { "type": "string", "maxLength": 256 },
+        "online": { "type": "boolean" },
+        "lastSeen": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["uid", "mobile", "username", "password", "displayName", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request between users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "receiverId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"], "maxLength": 32 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "senderId", "receiverId", "status", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "1-to-1 or group chat room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "isGroup": { "type": "boolean" },
+        "groupName": { "type": "string", "maxLength": 128 },
+        "groupAdminId": { "type": "string", "maxLength": 128 },
+        "lastMessage": { "type": "string", "maxLength": 1024 },
+        "lastMessageTime": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "isGroup", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 4096 },
+        "mediaUrl": { "type": "string", "maxLength": 2048 },
+        "mediaType": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["sent", "delivered", "seen"], "maxLength": 32 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "chatId", "senderId", "createdAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "WhatsApp status / story update",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 1024 },
+        "mediaUrl": { "type": "string", "maxLength": 2048 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "createdAt"]
+    },
+    "BlockReport": {
+      "title": "BlockReport",
+      "description": "Blocked or reported account",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["block", "report"], "maxLength": 32 },
+        "reason": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "targetUserId", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "User profiles"
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "FriendRequest" },
+      "description": "Friend requests"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "Chat" },
+      "description": "Chat rooms"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "Message" },
+      "description": "Messages inside chat rooms"
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "StatusUpdate" },
+      "description": "User status updates"
+    },
+    "/blockReports/{reportId}": {
+      "schema": { "$ref": "BlockReport" },
+      "description": "Blocks and reports"
+    }
+  }
+}
