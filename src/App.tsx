@@ -1,4 +1,10 @@
-import React, { useState, useEffect, Component, ErrorInfo, ReactNode } from 'react';
+import {
+  Component,
+  useState,
+  useEffect,
+  type ReactNode,
+  type ErrorInfo
+} from 'react';import React, { useState, useEffect, Component, ErrorInfo, ReactNode } from 'react';
 import { StorageService } from './service';
 import { UserProfile } from './types';
 import { AuthModal } from './components/AuthModal';
