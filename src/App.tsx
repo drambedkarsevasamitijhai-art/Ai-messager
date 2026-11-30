@@ -9,9 +9,6 @@ import {
 import { StorageService } from './service';
 import { UserProfile } from './types';
 import { AuthModal } from './components/AuthModal';
-import { StorageService } from './service';
-import { UserProfile } from './types';
-import { AuthModal } from './components/AuthModal';
 import { SidebarNav, TabType } from './components/SidebarNav';
 import { ChatsTab } from './components/ChatsTab';
 import { FriendsTab } from './components/FriendsTab';
